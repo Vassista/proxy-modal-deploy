@@ -1,0 +1,10 @@
+{
+  "name": "modal-openai-proxy",
+  "version": "1.0.0",
+  "description": "Lightweight OpenAI-compatible proxy for Modal endpoints",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel"
+  }
+}
