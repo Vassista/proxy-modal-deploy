@@ -74,7 +74,6 @@ export default async function handler(req) {
     clearTimeout(timeoutId);
 
     // 4. Return the Modal response directly
-    // This perfectly supports streaming (Server-Sent Events) out-of-the-box
     const responseHeaders = new Headers(modalResponse.headers);
     responseHeaders.set('Access-Control-Allow-Origin', '*');
 
@@ -85,14 +84,14 @@ export default async function handler(req) {
     });
   } catch (error) {
     console.error('Proxy error:', error);
-    
+
     if (error.name === 'AbortError') {
       return new Response(JSON.stringify({ error: 'Request timeout to Modal endpoint' }), {
         status: 504,
         headers: { 'Content-Type': 'application/json' },
       });
     }
-    
+
     return new Response(JSON.stringify({ error: 'Internal server error while forwarding request' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
